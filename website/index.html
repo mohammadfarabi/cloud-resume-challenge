@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammad Farabi - Resume</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.5; }
+    h1 { font-size: 28px; letter-spacing: 2px; text-transform: uppercase; }
+    .contact { font-size: 14px; color: #555; margin: 6px 0 20px; }
+    h2 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid #222; margin: 20px 0 10px; padding-bottom: 4px; }
+    .entry { margin-bottom: 12px; }
+    .entry-header { display: flex; justify-content: space-between; }
+    .entry-title { font-weight: bold; font-size: 15px; }
+    .entry-date { font-size: 13px; color: #555; }
+    .entry-sub { font-size: 14px; color: #444; margin: 2px 0; }
+    ul { padding-left: 18px; font-size: 14px; }
+    ul li { margin: 4px 0; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px; }
+    .counter { text-align: center; margin-top: 40px; font-size: 13px; color: #888; }
+  </style>
+</head>
+<body>
+
+  <h1>Mohammad Farabi</h1>
+  <div class="contact">mfarabi@asu.edu &bull; 602-326-7010 &bull; Tempe, AZ &bull;<a href="https://github.com/mohammadfarabi"> github.com/mohammadfarabi</a>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Arizona State University</span>
+      <span class="entry-date">Expected May 2028</span>
+    </div>
+    <div class="entry-sub">B.S. Computer Science, Fulton Schools of Engineering</div>
+    <div class="entry-sub">Coursework: Object-Oriented Programming, Calculus I & II, Principles of Programming</div>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div><strong>Cloud:</strong> AWS (EC2, S3, Lambda, RDS, VPC, IAM, CloudFront, DynamoDB)</div>
+    <div><strong>IaC:</strong> Terraform</div>
+    <div><strong>OS & CLI:</strong> Linux, Bash scripting, WSL2</div>
+    <div><strong>Networking:</strong> TCP/IP, DNS, HTTP/HTTPS, TLS</div>
+    <div><strong>Containers:</strong> Docker</div>
+    <div><strong>Languages:</strong> Python, Java, HTML/CSS</div>
+    <div><strong>Tools:</strong> Git, GitHub, AWS CLI</div>
+    <div><strong>Concepts:</strong> IaC, serverless, CI/CD, IAM least privilege</div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">W.P. Carey Department of Information Systems, ASU</span>
+      <span class="entry-date">2026 - Present</span>
+    </div>
+    <div class="entry-sub">Front Office Assistant</div>
+    <ul>
+      <li>Staff the front office reception desk within the W.P. Carey School of Business, managing multi-line phone coverage, greeting students, faculty, and visitors, and directing inquiries professionally</li>
+      <li>Perform data entry, document management, and administrative support tasks independently, maintaining a high degree of accuracy and confidentiality in compliance with FERPA guidelines</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">ASU Student Unions and Center</span>
+      <span class="entry-date">2026 - Present</span>
+    </div>
+    <div class="entry-sub">Guest Services Associate</div>
+    <ul>
+      <li>Provide front-line reception and guest services in a high-traffic campus environment, welcoming and assisting students, families, and visitors with a friendly and professional manner</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">Cloud Resume Challenge</span>
+      <span class="entry-date">2026</span>
+    </div>
+    <ul>
+      <li>Built and deployed this resume as a serverless web application on AWS</li>
+      <li>Provisioned S3, CloudFront, Lambda, DynamoDB, and API Gateway using Terraform</li>
+      <li>Implemented a visitor counter via serverless API backed by DynamoDB</li>
+      <li>Automated deployments with GitHub Actions CI/CD pipeline</li>
+    </ul>
+  </div>
+
+  <div class="counter">
+    <p>Visitors: <span id="counter">...</span></p>
+  </div>
+
+  <script>
+    fetch('API_ENDPOINT_PLACEHOLDER')
+      .then(r => r.json())
+      .then(data => document.getElementById('counter').innerText = data.count)
+      .catch(() => document.getElementById('counter').innerText = 'unavailable');
+  </script>
+
+</body>
+</html>
